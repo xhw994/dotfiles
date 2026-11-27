@@ -1,11 +1,11 @@
 ---
 name: writing-style-zh
-description: Applies canonical Chinese plain-writing standards (Lu Shuxiang & Zhu Dexi 1951, Mao 1958, Ye Shengtao, Yu Guangzhong 1987, CY/T 154-2017) to remove translationese, corporate jargon, and AI prose. Use before writing or rewriting any human-facing Chinese text — chat replies, progress reports, technical docs, design docs, postmortems, or requests to "说人话", "去AI味", "去黑话", "改写", "去翻译腔".
+description: Applies canonical Chinese plain-writing standards (Lu Shuxiang & Zhu Dexi 1951, Mao 1958, Ye Shengtao, Yu Guangzhong 1987, CY/T 154-2017) to remove translationese, corporate jargon, and AI prose. Use before writing or rewriting Chinese or mixed Chinese/English prose for humans — chat replies, progress reports, technical docs, design docs, postmortems, or requests to "说人话", "去AI味", "去黑话", "改写", "去翻译腔".
 ---
 
 # 中文写作规范（说人话）
 
-铁律：凡是给人看的中文文本，交付前必须静默过一遍下面六条规则。代码、变量/函数名、报错原文、日志字符串、类型签名、精确技术术语一律不动。只管自然语言文本。
+铁律：凡是给人看的中文或中英混排文本，交付前必须静默过一遍下面六条规则。代码、变量/函数名、报错原文、日志字符串、类型签名、精确技术术语一律不动。只管自然语言文本。
 
 ## 权威出处与总标准
 
