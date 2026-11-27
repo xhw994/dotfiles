@@ -2,7 +2,7 @@
 
 Personal configuration shared across Windows, macOS, and Linux.
 
-- `common/`: Starship, OMP, Bash/Readline, GitHub CLI, VS Code, and Cursor.
+- `common/`: Starship, OMP (keybindings and writing-style rule), shared agent skills (`writing-style`, `writing-style-zh`), Bash/Readline, GitHub CLI, VS Code, and Cursor.
 - `unix/`: tmux and zsh keys, plus cmux/Ghostty keys for macOS.
 - `windows/`: Windows Terminal, PowerShell, OMP config, and manual Raycast snapshots.
 
@@ -20,12 +20,12 @@ The `workstation` profile owns:
 
 | Platform | Configuration |
 |---|---|
-| All | Starship and OMP keybindings |
+| All | Starship, OMP keybindings and writing-style rule, and agent writing-style skills |
 | macOS/Linux | tmux and `~/.zshrc.d/95-keybindings.zsh` |
 | macOS | cmux, a Ghostty key include, and VS Code keybindings |
 | Windows | VS Code keybindings |
 
-On Unix (`workstation` and `all`), dotfiles manages only OMP keybindings—not `~/.omp/agent/config.yml`, `models.yml`, model roles, or fallback chains; Gohan supplies those defaults and keeps them current. Existing Unix installs must remove the retired `~/.omp/agent/personal.yml`, `~/.omp/agent/hooks/pre/50-model-drift.ts`, and `~/.zshrc.d/40-omp-env.zsh` links or copies (plus the unused `~/.omp/agent/.model-drift.json` state file), and remove the overlay from `PI_CONFIG_FILES` (or `unset PI_CONFIG_FILES`) in open shells.
+On Unix (`workstation` and `all`), dotfiles manages OMP keybindings, the `writing-style` always-apply rule (`~/.omp/agent/rules/writing-style.md`), and shared agent skills (`~/.agents/skills/writing-style{,-zh}`)—not `~/.omp/agent/config.yml`, `models.yml`, model roles, or fallback chains; Gohan supplies those defaults and keeps them current. Existing Unix installs must remove the retired `~/.omp/agent/personal.yml`, `~/.omp/agent/hooks/pre/50-model-drift.ts`, and `~/.zshrc.d/40-omp-env.zsh` links or copies (plus the unused `~/.omp/agent/.model-drift.json` state file), and remove the overlay from `PI_CONFIG_FILES` (or `unset PI_CONFIG_FILES`) in open shells.
 
 The `workstation` profile also leaves Bash profiles, Readline config, GitHub CLI config, VS Code settings/MCP, Cursor settings, and Windows Terminal settings untouched. The default `all` profile below retains those broader mappings, including Windows `windows/omp/config.yml` and the Windows Terminal `settings.json` copy (which replaces the whole file: profile list, default profile GUID, starting directory).
 
@@ -157,6 +157,12 @@ Before applying, `bash -n sync.sh` catches syntax errors, `cmux config doctor --
 `windows/omp/extensions/qwen3-asr/` is an OMP extension that makes Qwen3-ASR the `dictation` model, for Chinese with embedded English and for full English. It belongs to the `all` profile. While OMP is open, the extension serves an OpenAI-style transcription endpoint on `127.0.0.1:8765` and registers `local-asr/qwen3-asr-0.6b`; it starts the Python worker (about 2 GiB of GPU memory and RAM) on the first dictation, and stops it after 15 minutes idle and when OMP exits. Nothing is started by hand.
 
 On a new machine, `./sync.sh apply` installs the extension, and the first OMP start offers the one-time environment install (`setup.py`, about 6 GB: PyTorch and the model). Until it finishes, `modelRoles.dictation` in `windows/omp/config.yml` falls back to local Whisper. The worker log is `~/.omp/qwen3-asr/worker.log`.
+
+## Writing style skills and OMP rule
+
+`common/agents/skills/writing-style/` (Orwell's six rules for English) and `common/agents/skills/writing-style-zh/` (canonical Chinese plain-writing rules) sync into `~/.agents/skills/` on every platform in both `workstation` and `all` profiles. Symlinks keep this repository as the source of truth; hosts without symlink support fall back to copies (or set `DOTFILES_COPY_ONLY=1`).
+
+`common/omp/rules/writing-style.md` syncs to `~/.omp/agent/rules/writing-style.md` with `alwaysApply: true` and `agents: main`. OMP loads native user rules automatically into top-level sessions—no `config.yml`, `SYSTEM.md`, or extension wiring needed—and falls back to `skill://writing-style` and `skill://writing-style-zh` for full rewrites, templates, and swap tables. Say `skip writing-style` / `跳过写作规范` to bypass for one turn, or launch OMP with `--no-rules`.
 
 ## Manual snapshots
 

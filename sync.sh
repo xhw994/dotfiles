@@ -174,6 +174,18 @@ else
   fi
 fi
 
+# Shared personal agent skills and OMP always-apply rules (cross-platform, both profiles).
+MAPPINGS+=(
+  "auto|common/omp/rules/writing-style.md|$HOME/.omp/agent/rules/writing-style.md"
+)
+if [[ -d "$REPO_DIR/common/agents/skills" ]]; then
+  while IFS= read -r skill_file; do
+    [[ -n "$skill_file" ]] || continue
+    skill_rel="${skill_file#"$REPO_DIR/"}"
+    MAPPINGS+=("auto|$skill_rel|$HOME/.agents/${skill_rel#common/agents/}")
+  done < <(find "$REPO_DIR/common/agents/skills" -type f ! -name '.DS_Store' | LC_ALL=C sort)
+fi
+
 if [[ "$PLATFORM" != "windows" ]]; then
   MAPPINGS+=(
     "auto|unix/tmux/tmux.conf|$HOME/.tmux.conf"
