@@ -2,7 +2,7 @@
 
 Personal configuration shared across Windows, macOS, and Linux.
 
-- `common/`: Starship, OMP (keybindings and writing-style rule), shared agent skills (`writing-style`, `writing-style-zh`), Bash/Readline, GitHub CLI, VS Code, and Cursor.
+- `common/`: Starship, OMP (keybindings and writing-style rule), shared agent skills (`writing-style`, `writing-style-zh`), Claude Code subagents, Bash/Readline, GitHub CLI, VS Code, and Cursor.
 - `unix/`: tmux and zsh keys, plus cmux/Ghostty keys for macOS.
 - `windows/`: Windows Terminal, PowerShell, OMP config, and manual Raycast snapshots.
 
@@ -163,6 +163,19 @@ On a new machine, `./sync.sh apply` installs the extension, and the first OMP st
 `common/agents/skills/writing-style/` (Orwell's six rules for English) and `common/agents/skills/writing-style-zh/` (canonical Chinese plain-writing rules) sync into `~/.agents/skills/` on every platform in both `workstation` and `all` profiles. Symlinks keep this repository as the source of truth; hosts without symlink support fall back to copies (or set `DOTFILES_COPY_ONLY=1`).
 
 `common/omp/rules/writing-style.md` syncs to `~/.omp/agent/rules/writing-style.md` as a two-line `alwaysApply: true` (`agents: main`) trigger. OMP loads it automatically into top-level sessions—no `config.yml`, `SYSTEM.md`, or extension wiring needed—and reads `skill://writing-style` (English) or `skill://writing-style-zh` (Chinese or mixed Chinese/English) on demand; launch OMP with `--no-rules` to disable rules.
+
+## Claude Code subagents
+
+`common/agents/claude/` mirrors `~/.claude/` and syncs file by file in both profiles:
+
+| File | What it does |
+|---|---|
+| `agents/planner.md` | plans and designs; `opus`, effort `xhigh`; cannot edit files |
+| `agents/coder.md` | writes code; `sonnet`, effort `xhigh` |
+| `agents/tester.md` | tests and reports with evidence; `sonnet`, effort `medium` (reads logs and screenshots and judges them, which needs more than the smallest model but not Opus) |
+| `rules/agent-roles.md` | tells every main session to delegate those three kinds of work by default |
+
+`model` and `effort` are subagent frontmatter fields. `CLAUDE_CODE_EFFORT_LEVEL` and `CLAUDE_CODE_SUBAGENT_MODEL_FORCE` override them, so leave both unset. Delete `rules/agent-roles.md` (and its link) to keep the agents available without the default delegation.
 
 ## Manual snapshots
 

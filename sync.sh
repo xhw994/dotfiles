@@ -186,6 +186,15 @@ if [[ -d "$REPO_DIR/common/agents/skills" ]]; then
   done < <(find "$REPO_DIR/common/agents/skills" -type f ! -name '.DS_Store' | LC_ALL=C sort)
 fi
 
+# Claude Code subagents and user-level rules: common/agents/claude mirrors ~/.claude, file by file.
+if [[ -d "$REPO_DIR/common/agents/claude" ]]; then
+  while IFS= read -r claude_file; do
+    [[ -n "$claude_file" ]] || continue
+    claude_rel="${claude_file#"$REPO_DIR/"}"
+    MAPPINGS+=("auto|$claude_rel|$HOME/.claude/${claude_rel#common/agents/claude/}")
+  done < <(find "$REPO_DIR/common/agents/claude" -type f ! -name '.DS_Store' | LC_ALL=C sort)
+fi
+
 if [[ "$PLATFORM" != "windows" ]]; then
   MAPPINGS+=(
     "auto|unix/tmux/tmux.conf|$HOME/.tmux.conf"
