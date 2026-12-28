@@ -170,12 +170,20 @@ On a new machine, `./sync.sh apply` installs the extension, and the first OMP st
 
 | File | What it does |
 |---|---|
-| `agents/planner.md` | plans and designs; `opus`, effort `xhigh`; cannot edit files |
-| `agents/coder.md` | writes code; `sonnet`, effort `xhigh` |
-| `agents/tester.md` | tests and reports with evidence; `sonnet`, effort `medium` (reads logs and screenshots and judges them, which needs more than the smallest model but not Opus) |
-| `rules/agent-roles.md` | tells every main session to delegate those three kinds of work by default |
+| `agents/quick.md` | light tier: lookups, log reading, mechanical edits; `haiku`, effort `low` |
+| `agents/coder.md` | standard tier: writes code; `sonnet`, effort `xhigh` |
+| `agents/tester.md` | standard tier: tests and reports with evidence; `sonnet`, effort `medium` (reads logs and screenshots and judges them, which needs more than the smallest model but not Opus) |
+| `agents/planner.md` | deep tier: plans and designs; `opus`, effort `xhigh`; cannot edit files |
+| `agents/modeler.md` | deep tier: carries out modelling work and writes the files; `opus`, effort `xhigh` |
+| `rules/agent-roles.md` | makes every main session an orchestrator: it delegates by tier, checks the results and moves up a tier after two failed attempts; image generation and editing go to Nano Banana through `agy` (needs the Antigravity CLI installed and signed in) |
 
 `model` and `effort` are subagent frontmatter fields. `CLAUDE_CODE_EFFORT_LEVEL` and `CLAUDE_CODE_SUBAGENT_MODEL_FORCE` override them, so leave both unset. Delete `rules/agent-roles.md` (and its link) to keep the agents available without the default delegation.
+
+## Antigravity (agy) delegation
+
+`common/agents/agy/` mirrors `~/.gemini/` and syncs file by file in both profiles. `config/AGENTS.md` is agy's global rules file: it makes every agy session, including Cindy tasks on the Antigravity engine, delegate by tier through `invoke_subagent`, which accepts exact Gemini models and effort levels but no Claude model.
+
+Antigravity has no setting for a default agent. Its built-in orchestrator is a model choice (`gemini-pro-orchestrator-neon`): Neon plans and an executor model carries the plan out in the same conversation. In the agy CLI, set the executor to Claude Sonnet 5.5 once per machine with `/model` (stored as `orchestrator.executor` in `~/.gemini/antigravity-cli/settings.json`, which is not synced). `agy acp`, which Cindy uses, ignores that setting and runs its default executor.
 
 ## Manual snapshots
 

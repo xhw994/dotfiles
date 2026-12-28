@@ -196,6 +196,15 @@ if [[ -d "$REPO_DIR/common/agents/claude" ]]; then
   done < <(find "$REPO_DIR/common/agents/claude" -type f ! -name '.DS_Store' | LC_ALL=C sort)
 fi
 
+# Antigravity (agy) global rules: common/agents/agy mirrors ~/.gemini, file by file.
+if [[ -d "$REPO_DIR/common/agents/agy" ]]; then
+  while IFS= read -r agy_file; do
+    [[ -n "$agy_file" ]] || continue
+    agy_rel="${agy_file#"$REPO_DIR/"}"
+    MAPPINGS+=("auto|$agy_rel|$HOME/.gemini/${agy_rel#common/agents/agy/}")
+  done < <(find "$REPO_DIR/common/agents/agy" -type f ! -name '.DS_Store' | LC_ALL=C sort)
+fi
+
 if [[ "$PLATFORM" != "windows" ]]; then
   MAPPINGS+=(
     "auto|unix/tmux/tmux.conf|$HOME/.tmux.conf"
