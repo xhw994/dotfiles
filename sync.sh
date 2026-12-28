@@ -179,11 +179,12 @@ MAPPINGS+=(
   "auto|common/omp/rules/writing-style.md|$HOME/.omp/agent/rules/writing-style.md"
 )
 if [[ -d "$REPO_DIR/common/agents/skills" ]]; then
+  # A skill's README.md is for people, so agents do not get it.
   while IFS= read -r skill_file; do
     [[ -n "$skill_file" ]] || continue
     skill_rel="${skill_file#"$REPO_DIR/"}"
     MAPPINGS+=("auto|$skill_rel|$HOME/.agents/${skill_rel#common/agents/}")
-  done < <(find "$REPO_DIR/common/agents/skills" -type f ! -name '.DS_Store' | LC_ALL=C sort)
+  done < <(find "$REPO_DIR/common/agents/skills" -type f ! -name '.DS_Store' ! -name 'README.md' | LC_ALL=C sort)
 fi
 
 # Claude Code subagents and user-level rules: common/agents/claude mirrors ~/.claude, file by file.

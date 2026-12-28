@@ -160,7 +160,7 @@ On a new machine, `./sync.sh apply` installs the extension, and the first OMP st
 
 ## Writing style skills and OMP rule
 
-`common/agents/skills/writing-style/` (Orwell's six rules for English) and `common/agents/skills/writing-style-zh/` (canonical Chinese plain-writing rules) sync into `~/.agents/skills/` on every platform in both `workstation` and `all` profiles. Symlinks keep this repository as the source of truth; hosts without symlink support fall back to copies (or set `DOTFILES_COPY_ONLY=1`).
+`common/agents/skills/writing-style/` (Orwell's six rules for English) and `common/agents/skills/writing-style-zh/` (canonical Chinese plain-writing rules) sync into `~/.agents/skills/` on every platform in both `workstation` and `all` profiles. Symlinks keep this repository as the source of truth; hosts without symlink support fall back to copies (or set `DOTFILES_COPY_ONLY=1`). `common/agents/skills/writing-style-zh/README.md` records where the rules come from; `sync.sh` does not sync `README.md` from skill directories.
 
 `common/omp/rules/writing-style.md` syncs to `~/.omp/agent/rules/writing-style.md` as a two-line `alwaysApply: true` (`agents: main`) trigger. OMP loads it automatically into top-level sessions—no `config.yml`, `SYSTEM.md`, or extension wiring needed—and reads `skill://writing-style` (English) or `skill://writing-style-zh` (Chinese or mixed Chinese/English) on demand; launch OMP with `--no-rules` to disable rules.
 
